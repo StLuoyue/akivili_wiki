@@ -6,136 +6,13 @@
     linear-gradient(180deg, #08111f 0%, #0d1728 48%, #111d31 100%);
 }
 
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  display: grid;
-  grid-template-columns: minmax(180px, 1fr) auto minmax(180px, 1fr);
-  align-items: center;
-  gap: 24px;
-  padding: 18px 28px;
-  border-bottom: 1px solid rgba(163, 190, 255, 0.14);
-  background: rgba(6, 12, 24, 0.82);
-  backdrop-filter: blur(18px);
-}
-
-.topbar-brand,
-.topbar-status {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.topbar-title,
-.topbar-status strong {
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.topbar-subtitle,
-.topbar-status-label {
-  color: rgba(226, 233, 248, 0.62);
-  font-size: 0.82rem;
-}
-
-.topbar-status {
-  align-items: flex-end;
-}
-
-.topbar-nav {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.topbar-nav-item {
-  min-width: 96px;
-  padding: 10px 14px;
-  border: 1px solid rgba(171, 193, 255, 0.14);
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.04);
-  color: inherit;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  transition:
-    transform 160ms ease,
-    border-color 160ms ease,
-    background-color 160ms ease,
-    box-shadow 160ms ease;
-}
-
-.topbar-nav-item:hover {
-  transform: translateY(-2px);
-  border-color: rgba(122, 181, 255, 0.48);
-  background: rgba(57, 112, 212, 0.16);
-}
-
-.topbar-nav-item.is-active {
-  border-color: rgba(129, 194, 255, 0.8);
-  background: linear-gradient(180deg, rgba(59, 116, 218, 0.42), rgba(25, 47, 102, 0.42));
-  box-shadow: 0 14px 28px rgba(10, 23, 50, 0.34);
-}
-
-.topbar-nav-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.topbar-nav-icon svg {
-  width: 22px;
-  height: 22px;
-  fill: currentColor;
-}
-
-.topbar-nav-label {
-  font-size: 0.92rem;
-  font-weight: 600;
-}
-
 .app-content {
   padding: 24px 28px 28px;
 }
 
-.topbar-nav-item:focus-visible {
-  outline: 2px solid #8fd5ff;
-  outline-offset: 3px;
-}
-
-@media (max-width: 960px) {
-  .topbar {
-    grid-template-columns: 1fr;
-    justify-items: center;
-  }
-
-  .topbar-brand,
-  .topbar-status {
-    align-items: center;
-    text-align: center;
-  }
-}
-
 @media (max-width: 720px) {
-  .topbar,
   .app-content {
     padding-left: 18px;
     padding-right: 18px;
-  }
-
-  .topbar-nav {
-    width: 100%;
-  }
-
-  .topbar-nav-item {
-    flex: 1 1 132px;
   }
 }
