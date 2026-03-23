@@ -20,8 +20,8 @@ function Topbar({ modules, activeModuleId, onModuleChange }) {
   return (
     <header className="topbar">
       <div className="topbar-brand">
-        <span className="topbar-title">Topbar</span>
-        <span className="topbar-subtitle">Centered icon navigation</span>
+        <span className="topbar-title">事件中心</span>
+        <span className="topbar-subtitle">Event navigation</span>
       </div>
 
       <nav className="topbar-nav" aria-label="模块导航">

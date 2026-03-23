@@ -1,0 +1,22 @@
+<svg width="1280" height="800" viewBox="0 0 1280 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="800" fill="#04101E"/>
+  <rect width="1280" height="800" fill="url(#paint0_linear)"/>
+  <path d="M0 598C169 556 315 550 465 592C602 631 732 682 910 660C1062 641 1165 570 1280 530V800H0V598Z" fill="#0C2440"/>
+  <path d="M0 664C138 627 278 626 414 665C560 707 694 734 844 714C1008 692 1137 612 1280 574V800H0V664Z" fill="#11355D"/>
+  <circle cx="940" cy="182" r="66" fill="#FFF2B8"/>
+  <path d="M368 470L544 426L666 506L922 390" stroke="#7DD9FF" stroke-width="10" stroke-linecap="round" stroke-dasharray="18 18"/>
+  <path d="M252 496L350 440L374 520L252 496Z" fill="#A7D3FF"/>
+  <path d="M346 444L428 400L504 422L376 520L346 444Z" fill="#D8EEFF"/>
+  <path d="M428 400L488 370L566 398L504 422L428 400Z" fill="#6FB8FF"/>
+  <circle cx="926" cy="390" r="18" fill="#FF8A5B"/>
+  <path d="M926 214V318" stroke="#FFF2B8" stroke-width="10" stroke-linecap="round"/>
+  <path d="M862 278L990 278" stroke="#FFF2B8" stroke-width="10" stroke-linecap="round"/>
+  <text x="102" y="116" fill="#EEF7FF" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="42" font-weight="700">夜航搜救行动</text>
+  <text x="102" y="164" fill="#A4D4FF" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="24">Night Rescue Operation</text>
+  <defs>
+    <linearGradient id="paint0_linear" x1="640" y1="0" x2="640" y2="800" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0A1B34"/>
+      <stop offset="1" stop-color="#04101E"/>
+    </linearGradient>
+  </defs>
+</svg>

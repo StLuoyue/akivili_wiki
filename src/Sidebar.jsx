@@ -1,21 +1,19 @@
-import { useEffect, useState } from "react";
 import "./Sidebar.css";
 
-function Sidebar({ items }) {
-  const [currentItemId, setCurrentItemId] = useState(items[0]?.id ?? null);
-
-  useEffect(() => {
-    setCurrentItemId(items[0]?.id ?? null);
-  }, [items]);
-
+function Sidebar({ title, items, activeItemId, onItemSelect }) {
   return (
     <aside className="sidebar">
+      <div className="sidebar-header">
+        <span className="sidebar-kicker">{title}</span>
+        <strong>{items.length} 个示例事件</strong>
+      </div>
+
       {items.map((item) => (
         <button
           key={item.id}
           type="button"
-          className={`sidebar-item ${item.id === currentItemId ? "is-active" : ""}`}
-          onClick={() => setCurrentItemId(item.id)}
+          className={`sidebar-item ${item.id === activeItemId ? "is-active" : ""}`}
+          onClick={() => onItemSelect(item.id)}
         >
           {item.name}
         </button>

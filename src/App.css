@@ -7,7 +7,17 @@
 }
 
 .app-content {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
   padding: 24px 28px 28px;
+}
+
+@media (max-width: 960px) {
+  .app-content {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 720px) {

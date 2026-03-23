@@ -1,0 +1,24 @@
+<svg width="1280" height="800" viewBox="0 0 1280 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="800" fill="#091321"/>
+  <rect width="1280" height="800" fill="url(#paint0_linear)"/>
+  <rect x="146" y="212" width="988" height="378" rx="42" fill="#102944" stroke="#5DAAF5" stroke-width="8"/>
+  <rect x="232" y="288" width="816" height="182" rx="24" fill="#173D62"/>
+  <rect x="274" y="326" width="164" height="106" rx="14" fill="#7DD9FF" fill-opacity="0.35"/>
+  <rect x="474" y="326" width="164" height="106" rx="14" fill="#7DD9FF" fill-opacity="0.35"/>
+  <rect x="674" y="326" width="164" height="106" rx="14" fill="#7DD9FF" fill-opacity="0.35"/>
+  <rect x="874" y="326" width="132" height="106" rx="14" fill="#7DD9FF" fill-opacity="0.35"/>
+  <path d="M182 610H1100" stroke="#7FB8F0" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="320" cy="596" r="34" fill="#0B1A2D" stroke="#FFB84D" stroke-width="10"/>
+  <circle cx="960" cy="596" r="34" fill="#0B1A2D" stroke="#FFB84D" stroke-width="10"/>
+  <path d="M360 170H921" stroke="#9FD6FF" stroke-width="14" stroke-linecap="round"/>
+  <path d="M245 134L279 168L245 202" stroke="#75D8A7" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1035 134L1001 168L1035 202" stroke="#75D8A7" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="110" y="112" fill="#F2F8FF" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="42" font-weight="700">地铁应急演练</text>
+  <text x="110" y="160" fill="#A5D3FB" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="24">Metro Emergency Drill</text>
+  <defs>
+    <linearGradient id="paint0_linear" x1="640" y1="0" x2="640" y2="800" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#102743"/>
+      <stop offset="1" stop-color="#091321"/>
+    </linearGradient>
+  </defs>
+</svg>

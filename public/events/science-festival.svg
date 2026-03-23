@@ -1,0 +1,23 @@
+<svg width="1280" height="800" viewBox="0 0 1280 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="800" fill="#121024"/>
+  <rect width="1280" height="800" fill="url(#paint0_linear)"/>
+  <circle cx="282" cy="210" r="118" fill="#4CA7FF" fill-opacity="0.22"/>
+  <circle cx="1002" cy="612" r="138" fill="#FF7A7A" fill-opacity="0.18"/>
+  <path d="M186 552C297 450 397 432 529 452C675 474 755 561 907 565C1015 567 1092 531 1186 462V690H186V552Z" fill="#281C4C"/>
+  <path d="M372 336H908V604H372V336Z" fill="#1E2958" stroke="#7FB2FF" stroke-width="8"/>
+  <path d="M472 604V514H808V604" stroke="#D8E8FF" stroke-width="10"/>
+  <rect x="510" y="380" width="262" height="80" rx="22" fill="#7F62FF"/>
+  <circle cx="450" cy="430" r="24" fill="#59D3A7"/>
+  <circle cx="828" cy="430" r="24" fill="#FFB84D"/>
+  <path d="M640 212V284" stroke="#F9D35D" stroke-width="18" stroke-linecap="round"/>
+  <path d="M594 248H686" stroke="#F9D35D" stroke-width="18" stroke-linecap="round"/>
+  <path d="M558 298C594 266 686 266 722 298" stroke="#F9D35D" stroke-width="14" stroke-linecap="round"/>
+  <text x="110" y="112" fill="#F7F4FF" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="42" font-weight="700">校园科技节开幕</text>
+  <text x="110" y="160" fill="#C3D2FF" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="24">Campus Science Festival</text>
+  <defs>
+    <linearGradient id="paint0_linear" x1="640" y1="0" x2="640" y2="800" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#241A47"/>
+      <stop offset="1" stop-color="#121024"/>
+    </linearGradient>
+  </defs>
+</svg>
