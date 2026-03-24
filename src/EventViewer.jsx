@@ -1,38 +1,75 @@
 import { useEffect, useRef, useState } from "react";
 import "./EventViewer.css";
 
-const ANIMATION_DURATION = 520;
+const IMAGE_SWITCH_DURATION = 520;
+const DETAIL_REVEAL_DELAY = 220;
+
+function EventCard({ event, mode, tone = "static", direction = "" }) {
+  return (
+    <div
+      className={`event-card mode-${mode} tone-${tone} ${
+        direction ? `direction-${direction}` : ""
+      }`}
+    >
+      <figure className="event-figure">
+        <img src={event.image} alt={event.name} />
+      </figure>
+
+      <div className="event-content">
+        <span className="event-content-kicker">事件详情</span>
+        <h1>{event.name}</h1>
+        <p>{event.content}</p>
+      </div>
+    </div>
+  );
+}
 
 function EventViewer({ event, selectedIndex, previousIndex }) {
   const [currentEvent, setCurrentEvent] = useState(event);
+  const [displayMode, setDisplayMode] = useState("detail");
   const [transitionState, setTransitionState] = useState(null);
-  const timerRef = useRef(0);
+  const switchTimerRef = useRef(0);
+  const revealTimerRef = useRef(0);
+  const currentEventRef = useRef(event);
+  const displayModeRef = useRef("detail");
 
   useEffect(() => {
     return () => {
-      window.clearTimeout(timerRef.current);
+      window.clearTimeout(switchTimerRef.current);
+      window.clearTimeout(revealTimerRef.current);
     };
   }, []);
+
+  useEffect(() => {
+    currentEventRef.current = currentEvent;
+  }, [currentEvent]);
+
+  useEffect(() => {
+    displayModeRef.current = displayMode;
+  }, [displayMode]);
 
   useEffect(() => {
     if (!event) {
       return undefined;
     }
 
-    if (!currentEvent || currentEvent.id === event.id) {
+    if (!currentEventRef.current || currentEventRef.current.id === event.id) {
       setCurrentEvent(event);
+      currentEventRef.current = event;
       return undefined;
     }
 
-    window.clearTimeout(timerRef.current);
+    window.clearTimeout(switchTimerRef.current);
+    window.clearTimeout(revealTimerRef.current);
 
     const direction =
       selectedIndex > previousIndex ? "from-bottom" : "from-top";
 
     setTransitionState({
-      from: currentEvent,
+      from: currentEventRef.current,
       to: event,
       direction,
+      outgoingMode: displayModeRef.current,
       phase: "prepare",
     });
 
@@ -53,17 +90,26 @@ function EventViewer({ event, selectedIndex, previousIndex }) {
       });
     });
 
-    timerRef.current = window.setTimeout(() => {
+    switchTimerRef.current = window.setTimeout(() => {
+      currentEventRef.current = event;
       setCurrentEvent(event);
       setTransitionState(null);
-    }, ANIMATION_DURATION);
+      setDisplayMode("focus");
+      displayModeRef.current = "focus";
+
+      revealTimerRef.current = window.setTimeout(() => {
+        setDisplayMode("detail");
+        displayModeRef.current = "detail";
+      }, DETAIL_REVEAL_DELAY);
+    }, IMAGE_SWITCH_DURATION);
 
     return () => {
       window.cancelAnimationFrame(frameId);
       window.cancelAnimationFrame(secondFrameId);
-      window.clearTimeout(timerRef.current);
+      window.clearTimeout(switchTimerRef.current);
+      window.clearTimeout(revealTimerRef.current);
     };
-  }, [currentEvent, event, previousIndex, selectedIndex]);
+  }, [event, previousIndex, selectedIndex]);
 
   if (!currentEvent) {
     return null;
@@ -74,31 +120,30 @@ function EventViewer({ event, selectedIndex, previousIndex }) {
       <div className="event-stage">
         {transitionState ? (
           <>
-            <div className={`event-layer event-layer-out phase-${transitionState.phase}`}>
-              <figure className="event-figure">
-                <img
-                  src={transitionState.from.image}
-                  alt={transitionState.from.name}
-                />
-              </figure>
+            <div
+              className={`event-layer event-layer-out phase-${transitionState.phase}`}
+            >
+              <EventCard
+                event={transitionState.from}
+                mode={transitionState.outgoingMode}
+                tone="outgoing"
+              />
             </div>
 
             <div
-              className={`event-layer event-layer-in ${transitionState.direction} phase-${transitionState.phase}`}
+              className={`event-layer event-layer-in phase-${transitionState.phase}`}
             >
-              <figure className="event-figure">
-                <img
-                  src={transitionState.to.image}
-                  alt={transitionState.to.name}
-                />
-              </figure>
+              <EventCard
+                event={transitionState.to}
+                mode="focus"
+                tone="incoming"
+                direction={transitionState.direction}
+              />
             </div>
           </>
         ) : (
           <div className="event-layer event-layer-static">
-            <figure className="event-figure">
-              <img src={currentEvent.image} alt={currentEvent.name} />
-            </figure>
+            <EventCard event={currentEvent} mode={displayMode} />
           </div>
         )}
       </div>
