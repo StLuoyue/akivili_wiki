@@ -1,74 +1,129 @@
 import { useEffect, useRef, useState } from "react";
 import "./EventViewer.css";
 
+const ANIMATION_DURATION = 420;
+
 function EventViewer({ event, selectedIndex, previousIndex }) {
-  const [displayEvent, setDisplayEvent] = useState(event);
-  const [phase, setPhase] = useState("detail");
-  const [direction, setDirection] = useState("same");
-  const isFirstRender = useRef(true);
+    const [currentEvent, setCurrentEvent] = useState(event);
+    const [transitionState, setTransitionState] = useState(null);
+    const animationTimerRef = useRef(0);
 
-  useEffect(() => {
-    if (!event) {
-      return undefined;
+    useEffect(() => {
+        return () => {
+            window.clearTimeout(animationTimerRef.current);
+        };
+    }, []);
+
+    useEffect(() => {
+        if (!event) {
+            return undefined;
+        }
+
+        if (!currentEvent || currentEvent.id === event.id) {
+            setCurrentEvent(event);
+            return undefined;
+        }
+
+        window.clearTimeout(animationTimerRef.current);
+
+        const direction =
+            selectedIndex > previousIndex ? "from-bottom" : "from-top";
+
+        setTransitionState({
+            from: currentEvent,
+            to: event,
+            direction,
+            phase: "prepare",
+        });
+
+        let secondFrameId = 0;
+
+        const frameId = window.requestAnimationFrame(() => {
+            secondFrameId = window.requestAnimationFrame(() => {
+                setTransitionState((prevState) => {
+                    if (!prevState) {
+                        return prevState;
+                    }
+
+                    return {
+                        ...prevState,
+                        phase: "slide",
+                    };
+                });
+            });
+        });
+
+        animationTimerRef.current = window.setTimeout(() => {
+            setCurrentEvent(event);
+            setTransitionState(null);
+        }, ANIMATION_DURATION);
+
+        return () => {
+            window.cancelAnimationFrame(frameId);
+            window.cancelAnimationFrame(secondFrameId);
+            window.clearTimeout(animationTimerRef.current);
+        };
+    }, [currentEvent, event, previousIndex, selectedIndex]);
+
+    if (!currentEvent) {
+        return null;
     }
 
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      setDisplayEvent(event);
-      setDirection("same");
-      setPhase("detail");
-      return undefined;
-    }
+    const renderedEvent = transitionState?.to ?? currentEvent;
 
-    const nextDirection =
-      selectedIndex > previousIndex
-        ? "down"
-        : selectedIndex < previousIndex
-          ? "up"
-          : "same";
-
-    setDisplayEvent(event);
-    setDirection(nextDirection);
-    setPhase("prepare");
-
-    let secondFrameId = 0;
-
-    const frameId = window.requestAnimationFrame(() => {
-      secondFrameId = window.requestAnimationFrame(() => {
-        setPhase("vertical");
-      });
-    });
-
-    const revealTimer = window.setTimeout(() => {
-      setPhase("detail");
-    }, 360);
-
-    return () => {
-      window.cancelAnimationFrame(frameId);
-      window.cancelAnimationFrame(secondFrameId);
-      window.clearTimeout(revealTimer);
-    };
-  }, [event, previousIndex, selectedIndex]);
-
-  if (!displayEvent) {
-    return null;
-  }
-
-  return (
-    <section className="event-viewer">
-      <div className={`event-presentation is-${phase} move-${direction}`}>
-        <div className="event-media">
-          <img src={displayEvent.image} alt={displayEvent.name} />
-        </div>
-
-        <div className="event-copy">
-          <span className="event-copy-kicker">事件详情</span>
-          <h1>{displayEvent.name}</h1>
-          <p>{displayEvent.content}</p>
-        </div>
-      </div>
-    </section>
-  );
+    return (
+        <section className="event-viewer" aria-label={`${renderedEvent.name} 图片展示`}>
+            <div className="event-stage">
+                {transitionState ? (
+                    <div className="event-slider">
+                        <div
+                            className={`event-track ${transitionState.direction} phase-${transitionState.phase}`}
+                        >
+                            {transitionState.direction === "from-top" ? (
+                                <>
+                                    <div className="event-slide">
+                                        <img
+                                            src={transitionState.to.image}
+                                            alt={transitionState.to.name}
+                                        />
+                                    </div>
+                                    <div className="event-slide-gap" aria-hidden="true" />
+                                    <div className="event-slide">
+                                        <img
+                                            src={transitionState.from.image}
+                                            alt={transitionState.from.name}
+                                        />
+                                    </div>
+                                </>
+                            ) : (
+                                <>
+                                    <div className="event-slide">
+                                        <img
+                                            src={transitionState.from.image}
+                                            alt={transitionState.from.name}
+                                        />
+                                    </div>
+                                    <div className="event-slide-gap" aria-hidden="true" />
+                                    <div className="event-slide">
+                                        <img
+                                            src={transitionState.to.image}
+                                            alt={transitionState.to.name}
+                                        />
+                                    </div>
+                                </>
+                            )}
+                        </div>
+                    </div>
+                ) : (
+                    <div className="event-slider is-static">
+                        <div className="event-slide event-slide-single">
+                            <img src={currentEvent.image} alt={currentEvent.name} />
+                        </div>
+                    </div>
+                )}
+            </div>
+        </section>
+    );
 }
 
 export default EventViewer;
