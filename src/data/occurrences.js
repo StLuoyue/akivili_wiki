@@ -31,13 +31,22 @@ function extractPreviewText(detail) {
   return messages[0] ?? "";
 }
 
+function toOccurrenceId(item, detail) {
+  const normalizedPath = item.path
+    .split("/")
+    .pop()
+    ?.replace(/\.json$/i, "") ?? `occurrence-${item.index}`;
+
+  return `${item.index}-${detail?.key ?? normalizedPath}`;
+}
+
 export const occurrences = occurrenceList
   .map((item) => {
     const modulePath = toOccurrenceModulePath(item.path);
     const detail = toDetailRecord(occurrenceModules[modulePath]);
 
     return {
-      id: detail?.key ?? `occurrence-${item.index}`,
+      id: toOccurrenceId(item, detail),
       index: item.index,
       name: item.name,
       image: normalizeImagePath(item.image),

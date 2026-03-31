@@ -11,6 +11,7 @@ function App() {
   const [selectedOccurrenceId, setSelectedOccurrenceId] = useState(
     occurrences[0]?.id ?? "",
   );
+  const [previousOccurrenceIndex, setPreviousOccurrenceIndex] = useState(0);
   const activeModule =
     modules.find((module) => module.id === activeModuleId) ?? modules[0];
   const matchedOccurrenceIndex = occurrences.findIndex(
@@ -22,10 +23,15 @@ function App() {
     occurrences[selectedOccurrenceIndex] ?? occurrences[0] ?? null;
 
   const handleOccurrenceSelect = (occurrenceId) => {
-    if (occurrenceId === selectedOccurrence?.id) {
+    const nextIndex = occurrences.findIndex(
+      (occurrence) => occurrence.id === occurrenceId,
+    );
+
+    if (nextIndex === -1 || occurrenceId === selectedOccurrence?.id) {
       return;
     }
 
+    setPreviousOccurrenceIndex(selectedOccurrenceIndex);
     setSelectedOccurrenceId(occurrenceId);
   };
 
@@ -44,7 +50,11 @@ function App() {
           activeItemId={selectedOccurrence?.id}
           onItemSelect={handleOccurrenceSelect}
         />
-        <EventViewer occurrence={selectedOccurrence} />
+        <EventViewer
+          occurrence={selectedOccurrence}
+          selectedIndex={selectedOccurrenceIndex}
+          previousIndex={previousOccurrenceIndex}
+        />
       </main>
     </div>
   );
