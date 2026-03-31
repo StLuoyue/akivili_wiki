@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import "./OccurrenceFlowchart.css";
 
 function buildFlowchart(content) {
@@ -97,9 +97,15 @@ function FlowNode({ node, setNodeRef }) {
   );
 }
 
-function OccurrenceFlowchart({ occurrence }) {
+function OccurrenceFlowchart({
+  occurrence,
+  shouldResetScroll = true,
+  initialScrollState = null,
+  onScrollStateChange,
+}) {
   const chartRef = useRef(null);
   const nodeRefs = useRef(new Map());
+  const initialScrollStateRef = useRef(initialScrollState);
   const [paths, setPaths] = useState([]);
 
   const flowchart = useMemo(
@@ -118,10 +124,22 @@ function OccurrenceFlowchart({ occurrence }) {
     [],
   );
 
+  useEffect(() => {
+    initialScrollStateRef.current = initialScrollState;
+  }, [initialScrollState]);
+
   useLayoutEffect(() => {
     if (!chartRef.current || flowchart.rows.length === 0) {
       setPaths([]);
       return undefined;
+    }
+
+    if (shouldResetScroll) {
+      chartRef.current.scrollTop = 0;
+      chartRef.current.scrollLeft = 0;
+    } else if (initialScrollStateRef.current) {
+      chartRef.current.scrollTop = initialScrollStateRef.current.top ?? 0;
+      chartRef.current.scrollLeft = initialScrollStateRef.current.left ?? 0;
     }
 
     const measurePaths = () => {
@@ -173,7 +191,27 @@ function OccurrenceFlowchart({ occurrence }) {
       resizeObserver.disconnect();
       window.removeEventListener("resize", measurePaths);
     };
-  }, [flowchart]);
+  }, [flowchart, occurrence?.id, shouldResetScroll]);
+
+  useEffect(() => {
+    if (!chartRef.current || !onScrollStateChange) {
+      return undefined;
+    }
+
+    const handleScroll = () => {
+      onScrollStateChange({
+        top: chartRef.current?.scrollTop ?? 0,
+        left: chartRef.current?.scrollLeft ?? 0,
+      });
+    };
+
+    const element = chartRef.current;
+    element.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      element.removeEventListener("scroll", handleScroll);
+    };
+  }, [onScrollStateChange]);
 
   if (!occurrence) {
     return null;
