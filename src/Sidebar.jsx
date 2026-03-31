@@ -5,7 +5,7 @@ function Sidebar({ title, items, activeItemId, onItemSelect }) {
     <aside className="sidebar">
       <div className="sidebar-header">
         <span className="sidebar-kicker">{title}</span>
-        <strong>{items.length} 个示例事件</strong>
+        <strong>{items.length} 个事件</strong>
       </div>
 
       {items.map((item) => (

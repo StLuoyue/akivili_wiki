@@ -2,29 +2,31 @@ import { useState } from "react";
 import Topbar from "./Topbar";
 import Sidebar from "./Sidebar";
 import EventViewer from "./EventViewer";
-import { events } from "./data/events";
+import { occurrences } from "./data/occurrences";
 import { modules } from "./modules";
 import "./App.css";
 
 function App() {
   const [activeModuleId, setActiveModuleId] = useState(modules[0].id);
-  const [selectedEventId, setSelectedEventId] = useState(events[0].id);
-  const [previousEventIndex, setPreviousEventIndex] = useState(0);
+  const [selectedOccurrenceId, setSelectedOccurrenceId] = useState(
+    occurrences[0]?.id ?? "",
+  );
   const activeModule =
     modules.find((module) => module.id === activeModuleId) ?? modules[0];
-  const matchedEventIndex = events.findIndex((event) => event.id === selectedEventId);
-  const selectedEventIndex = matchedEventIndex >= 0 ? matchedEventIndex : 0;
-  const selectedEvent = events[selectedEventIndex] ?? events[0];
+  const matchedOccurrenceIndex = occurrences.findIndex(
+    (occurrence) => occurrence.id === selectedOccurrenceId,
+  );
+  const selectedOccurrenceIndex =
+    matchedOccurrenceIndex >= 0 ? matchedOccurrenceIndex : 0;
+  const selectedOccurrence =
+    occurrences[selectedOccurrenceIndex] ?? occurrences[0] ?? null;
 
-  const handleEventSelect = (eventId) => {
-    const nextIndex = events.findIndex((event) => event.id === eventId);
-
-    if (nextIndex === -1 || nextIndex === selectedEventIndex) {
+  const handleOccurrenceSelect = (occurrenceId) => {
+    if (occurrenceId === selectedOccurrence?.id) {
       return;
     }
 
-    setPreviousEventIndex(selectedEventIndex);
-    setSelectedEventId(eventId);
+    setSelectedOccurrenceId(occurrenceId);
   };
 
   return (
@@ -38,15 +40,11 @@ function App() {
       <main className="app-content">
         <Sidebar
           title="事件列表"
-          items={events}
-          activeItemId={selectedEvent.id}
-          onItemSelect={handleEventSelect}
+          items={occurrences}
+          activeItemId={selectedOccurrence?.id}
+          onItemSelect={handleOccurrenceSelect}
         />
-        <EventViewer
-          event={selectedEvent}
-          selectedIndex={selectedEventIndex}
-          previousIndex={previousEventIndex}
-        />
+        <EventViewer occurrence={selectedOccurrence} />
       </main>
     </div>
   );
