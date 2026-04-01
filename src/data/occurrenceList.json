@@ -16,5 +16,29 @@
         "path": "/src/data/occurrences/RuanMei(III).json",
         "image": "/public/picture/RuanMei(III).PNG",
         "name": "阮·梅（其三）"
+    },
+    {
+        "index": 11,
+        "path": "/src/data/occurrences/Let'sExchangeGifts.json",
+        "image": "/public/picture/RuanMei(III).PNG",
+        "name": "来交换礼物吧"
+    },
+    {
+        "index": 12,
+        "path": "/src/data/occurrences/RobotSalesTerminal.json",
+        "image": "/public/picture/RuanMei(III).PNG",
+        "name": "机器人销售终端"
+    },
+    {
+        "index": 53,
+        "path": "/src/data/occurrences/StargazingApparatus.json",
+        "image": "/public/picture/RuanMei(III).PNG",
+        "name": "观星机器"
+    },
+    {
+        "index": 5,
+        "path": "/src/data/occurrences/Statue.json",
+        "image": "/public/picture/RuanMei(III).PNG",
+        "name": "雕像"
     }
 ]

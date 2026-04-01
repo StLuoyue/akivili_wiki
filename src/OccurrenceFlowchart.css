@@ -56,6 +56,12 @@
   stroke-linecap: round;
 }
 
+.occurrence-flowchart-lines path.is-cycle,
+.occurrence-flowchart-lines path.is-loop {
+  stroke: rgba(255, 196, 110, 0.82);
+  stroke-dasharray: 10 8;
+}
+
 .flow-node {
   position: relative;
   z-index: 1;

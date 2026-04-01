@@ -1,6 +1,63 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import "./OccurrenceFlowchart.css";
 
+function sortByNodeId(left, right) {
+  return left.id - right.id;
+}
+
+function sortByTarget(left, right) {
+  return left.to - right.to;
+}
+
+function detectCycleEdgeIds(nodes, edges) {
+  const adjacencyMap = new Map(nodes.map((node) => [node.id, []]));
+  const visitState = new Map();
+  const cycleEdgeIds = new Set();
+
+  edges.forEach((edge) => {
+    adjacencyMap.get(edge.from)?.push(edge);
+  });
+
+  adjacencyMap.forEach((edgeList) => {
+    edgeList.sort(sortByTarget);
+  });
+
+  const visit = (nodeId) => {
+    visitState.set(nodeId, "visiting");
+
+    (adjacencyMap.get(nodeId) ?? []).forEach((edge) => {
+      if (edge.from === edge.to) {
+        cycleEdgeIds.add(edge.id);
+        return;
+      }
+
+      const nextState = visitState.get(edge.to);
+
+      if (nextState === "visiting") {
+        cycleEdgeIds.add(edge.id);
+        return;
+      }
+
+      if (nextState !== "visited") {
+        visit(edge.to);
+      }
+    });
+
+    visitState.set(nodeId, "visited");
+  };
+
+  nodes
+    .slice()
+    .sort(sortByNodeId)
+    .forEach((node) => {
+      if (!visitState.has(node.id)) {
+        visit(node.id);
+      }
+    });
+
+  return cycleEdgeIds;
+}
+
 function buildFlowchart(content) {
   const nodes = content?.nodes ?? [];
   const edges = content?.edges ?? [];
@@ -12,20 +69,32 @@ function buildFlowchart(content) {
     };
   }
 
+  const cycleEdgeIds = detectCycleEdgeIds(nodes, edges);
+  const layoutEdges = edges.filter((edge) => !cycleEdgeIds.has(edge.id));
   const adjacencyMap = new Map(nodes.map((node) => [node.id, []]));
   const indegreeMap = new Map(nodes.map((node) => [node.id, 0]));
 
-  edges.forEach((edge) => {
-    adjacencyMap.get(edge.from)?.push(edge.to);
+  layoutEdges.forEach((edge) => {
+    adjacencyMap.get(edge.from)?.push(edge);
     indegreeMap.set(edge.to, (indegreeMap.get(edge.to) ?? 0) + 1);
   });
 
-  const roots = nodes
-    .filter((node) => (indegreeMap.get(node.id) ?? 0) === 0)
-    .sort((left, right) => left.id - right.id);
+  adjacencyMap.forEach((edgeList) => {
+    edgeList.sort(sortByTarget);
+  });
 
-  const queue = roots.map((node) => ({ id: node.id, depth: 0 }));
-  const depthMap = new Map(queue.map((entry) => [entry.id, entry.depth]));
+  const roots =
+    nodes
+    .filter((node) => (indegreeMap.get(node.id) ?? 0) === 0)
+    .sort(sortByNodeId);
+
+  const traversalRoots =
+    roots.length > 0 ? roots : nodes.slice().sort(sortByNodeId);
+
+  const queue = traversalRoots.map((node) => ({ id: node.id, depth: 0 }));
+  const depthMap = new Map(
+    traversalRoots.map((entry) => [entry.id, 0]),
+  );
 
   while (queue.length > 0) {
     const current = queue.shift();
@@ -34,12 +103,9 @@ function buildFlowchart(content) {
       continue;
     }
 
-    const nextNodes = [...(adjacencyMap.get(current.id) ?? [])].sort(
-      (left, right) => left - right,
-    );
-
-    nextNodes.forEach((nextId) => {
+    (adjacencyMap.get(current.id) ?? []).forEach((edge) => {
       const nextDepth = current.depth + 1;
+      const nextId = edge.to;
 
       if (!depthMap.has(nextId) || nextDepth > (depthMap.get(nextId) ?? 0)) {
         depthMap.set(nextId, nextDepth);
@@ -73,7 +139,11 @@ function buildFlowchart(content) {
 
   return {
     rows,
-    edges,
+    edges: edges.map((edge) => ({
+      ...edge,
+      isCycle: cycleEdgeIds.has(edge.id),
+      isLoop: edge.from === edge.to,
+    })),
   };
 }
 
@@ -160,6 +230,25 @@ function OccurrenceFlowchart({
 
           const fromRect = fromElement.getBoundingClientRect();
           const toRect = toElement.getBoundingClientRect();
+
+          if (edge.isLoop) {
+            const loopStartX = fromRect.right - containerRect.left - 28;
+            const loopStartY = fromRect.top - containerRect.top + 30;
+            const loopTopY = loopStartY - 44;
+            const loopOuterX = fromRect.right - containerRect.left + 40;
+            const loopEndY = loopStartY + 76;
+
+            return {
+              id: edge.id,
+              className: "is-loop",
+              d: [
+                `M ${loopStartX} ${loopStartY}`,
+                `C ${loopOuterX} ${loopTopY}, ${loopOuterX} ${loopEndY}, ${loopStartX} ${loopEndY}`,
+                `C ${loopStartX - 22} ${loopEndY - 8}, ${loopStartX - 18} ${loopStartY + 10}, ${loopStartX} ${loopStartY}`,
+              ].join(" "),
+            };
+          }
+
           const startX = fromRect.left + fromRect.width / 2 - containerRect.left;
           const startY = fromRect.bottom - containerRect.top;
           const endX = toRect.left + toRect.width / 2 - containerRect.left;
@@ -168,6 +257,7 @@ function OccurrenceFlowchart({
 
           return {
             id: edge.id,
+            className: edge.isCycle ? "is-cycle" : "",
             d: `M ${startX} ${startY} C ${startX} ${midY}, ${endX} ${midY}, ${endX} ${endY}`,
           };
         })
@@ -232,7 +322,7 @@ function OccurrenceFlowchart({
           height="100%"
         >
           {paths.map((path) => (
-            <path key={path.id} d={path.d} />
+            <path key={path.id} d={path.d} className={path.className} />
           ))}
         </svg>
 
