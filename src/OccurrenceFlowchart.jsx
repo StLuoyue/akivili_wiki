@@ -12,7 +12,11 @@ function sortByTarget(left, right) {
 function detectCycleEdgeIds(nodes, edges) {
   const adjacencyMap = new Map(nodes.map((node) => [node.id, []]));
   const visitState = new Map();
-  const cycleEdgeIds = new Set();
+  const cycleEdgeIds = new Set(
+    edges
+      .filter((edge) => edge.type === "loop")
+      .map((edge) => edge.id),
+  );
 
   edges.forEach((edge) => {
     adjacencyMap.get(edge.from)?.push(edge);
@@ -26,7 +30,7 @@ function detectCycleEdgeIds(nodes, edges) {
     visitState.set(nodeId, "visiting");
 
     (adjacencyMap.get(nodeId) ?? []).forEach((edge) => {
-      if (edge.from === edge.to) {
+      if (edge.type === "loop" || edge.from === edge.to) {
         cycleEdgeIds.add(edge.id);
         return;
       }
@@ -142,7 +146,7 @@ function buildFlowchart(content) {
     edges: edges.map((edge) => ({
       ...edge,
       isCycle: cycleEdgeIds.has(edge.id),
-      isLoop: edge.from === edge.to,
+      isLoop: edge.type === "loop" || edge.from === edge.to,
     })),
   };
 }

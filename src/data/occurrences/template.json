@@ -1,0 +1,68 @@
+[
+    {
+        "key": "",
+        "name": "",
+        "index": 0,
+        "content": {
+            "nodes": [
+                {
+                    "id": 0,
+                    "text": [
+                        {
+                            "role": "模拟宇宙",
+                            "message": ""
+                        },
+                        {
+                            "role": "模拟宇宙",
+                            "message": ""
+                        }
+                    ]
+                },
+                {
+                    "id": 1,
+                    "text": [
+                        {
+                            "role": "你",
+                            "message": ""
+                        }
+                    ]
+                },
+                {
+                    "id": 2,
+                    "text": [
+                        {
+                            "role": "你",
+                            "message": ""
+                        }
+                    ]
+                },
+                {
+                    "id": 3,
+                    "text": [
+                        {
+                            "role": "你",
+                            "message": ""
+                        }
+                    ]
+                }
+            ],
+            "edges": [
+                {
+                    "id": 0,
+                    "from": 0,
+                    "to": 1
+                },
+                {
+                    "id": 1,
+                    "from": 0,
+                    "to": 2
+                },
+                {
+                    "id": 2,
+                    "from": 0,
+                    "to": 3
+                }
+            ]
+        }
+    }
+]

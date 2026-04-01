@@ -37,8 +37,14 @@
     },
     {
         "index": 5,
-        "path": "/src/data/occurrences/Statue.json",
+        "path": "/src/data/occurrences/FirstBattleOfTheShoppingStreet.json",
         "image": "/public/picture/RuanMei(III).PNG",
         "name": "雕像"
+    },
+    {
+        "index": 9,
+        "path": "/src/data/occurrences/Nildis(Lightfish).json",
+        "image": "/public/picture/RuanMei(III).PNG",
+        "name": "尼尔迪斯牌（灯鱼篇）"
     }
 ]
