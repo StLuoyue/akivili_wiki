@@ -2,475 +2,475 @@
     {
         "index": 0,
         "path": "/src/data/occurrences/JimHulkAndJimHall.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Chess.PNG",
         "name": "杰姆·哈克与杰姆·哈尔"
     },
     {
         "index": 1,
         "path": "/src/data/occurrences/ShoppingChannel.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Chess.PNG",
         "name": "电视购物频道"
     },
     {
         "index": 2,
         "path": "/src/data/occurrences/PixelWorld.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/PixelWorld.PNG",
         "name": "像素世界"
     },
     {
         "index": 3,
         "path": "/src/data/occurrences/IOUdispenser.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/CashRobot.PNG",
         "name": "谢债发行机"
     },
     {
         "index": 4,
         "path": "/src/data/occurrences/Statue.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Chess.PNG",
         "name": "雕像"
     },
     {
         "index": 5,
         "path": "/src/data/occurrences/ThreeLittlePigs.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Pig.PNG",
         "name": "三只小猪"
     },
     {
         "index": 6,
         "path": "/src/data/occurrences/KindlingOfTheSelf-Annihilator.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Chess.PNG",
         "name": "自灭者的火种"
     },
     {
         "index": 7,
         "path": "/src/data/occurrences/BountyHunter.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Chess.PNG",
         "name": "赏金猎人"
     },
     {
         "index": 8,
         "path": "/src/data/occurrences/Nildis(Lightfish).json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Chess.PNG",
         "name": "尼尔迪斯牌（灯鱼篇）"
     },
     {
         "index": 9,
         "path": "/src/data/occurrences/PeriodicDemonLord.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Fight.PNG",
         "name": "周期性大魔王"
     },
     {
         "index": 10,
         "path": "/src/data/occurrences/Let'sExchangeGifts.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Time.PNG",
         "name": "来交换礼物吧"
     },
     {
         "index": 11,
         "path": "/src/data/occurrences/RobotSalesTerminal.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Time.PNG",
         "name": "机器人销售终端"
     },
     {
         "index": 12,
         "path": "/src/data/occurrences/CosmicCrescendo.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Chess.PNG",
         "name": "天外大合唱"
     },
     {
         "index": 13,
         "path": "/src/data/occurrences/BrastHordeVoraciousCatastrophe.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/BeastHorde.PNG",
         "name": "兽群·贪饕灾厄"
     },
     {
         "index": 14,
         "path": "/src/data/occurrences/TheCurioFixer.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Alarm.PNG",
         "name": "奇物修理专家"
     },
     {
         "index": 15,
         "path": "/src/data/occurrences/Showman'sSleight.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Chemistry.PNG",
         "name": "伶人戏法"
     },
     {
         "index": 16,
         "path": "/src/data/occurrences/ThePerfectGrandChallenge.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Alarm.PNG",
         "name": "*完美*大挑战"
     },
     {
         "index": 17,
         "path": "/src/data/occurrences/AceTrashDigger.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Chess.PNG",
         "name": "掏垃圾桶大师"
     },
     {
         "index": 18,
         "path": "/src/data/occurrences/InsightsFromTheUniversalDancer.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Chemistry.PNG",
         "name": "寰宇舞者的启示"
     },
     {
         "index": 19,
         "path": "/src/data/occurrences/PixelWorldHiddenStage.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/PixelWorld.PNG",
         "name": "像素世界·隐藏关"
     },
     {
         "index": 20,
         "path": "/src/data/occurrences/MirrorOfTranscendence(I).json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Chess.PNG",
         "name": "超验之镜（其一）"
     },
     {
         "index": 21,
         "path": "/src/data/occurrences/InterastralPeaceInvesmentDevice.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/CashRobot.PNG",
         "name": "星际和平投资机器"
     },
     {
         "index": 22,
         "path": "/src/data/occurrences/CheatCode(I).json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Chess.PNG",
         "name": "作弊代码（其一）"
     },
     {
         "index": 23,
         "path": "/src/data/occurrences/DangerousFeeding.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Worn.PNG",
         "name": "危险投喂"
     },
     {
         "index": 24,
         "path": "/src/data/occurrences/TheReturningHeliobus.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Heliobus.PNG",
         "name": "归来的岁阳"
     },
     {
         "index": 25,
         "path": "/src/data/occurrences/ImperialLegacy.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Legacy.PNG",
         "name": "帝国遗产"
     },
     {
         "index": 26,
         "path": "/src/data/occurrences/ApesSuchAsYou.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Ape.PNG",
         "name": "像你这样的苍猿"
     },
     {
         "index": 27,
         "path": "/src/data/occurrences/TrashSymphony.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/RubbishKing.PNG",
         "name": "垃圾交响曲"
     },
     {
         "index": 28,
         "path": "/src/data/occurrences/Lava.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Red.PNG",
         "name": "熔岩"
     },
     {
         "index": 29,
         "path": "/src/data/occurrences/SpecialDiscount.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Red.PNG",
         "name": "特别优惠"
     },
     {
         "index": 30,
         "path": "/src/data/occurrences/MetalLife.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Chess.PNG",
         "name": "金属生活"
     },
     {
         "index": 31,
         "path": "/src/data/occurrences/ADashOfColor.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Chemistry.PNG",
         "name": "一抹色彩"
     },
     {
         "index": 32,
         "path": "/src/data/occurrences/TimeBank(I).json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Time.PNG",
         "name": "时间银行（其一）"
     },
     {
         "index": 33,
         "path": "/src/data/occurrences/TimeBank(II).json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Time.PNG",
         "name": "时间银行（其二）"
     },
     {
         "index": 34,
         "path": "/src/data/occurrences/RedTemptation.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Red.PNG",
         "name": "红色诱惑"
     },
     {
         "index": 35,
         "path": "/src/data/occurrences/SelectionDifficulties(I).json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Twins.PNG",
         "name": "选择困难（其一）"
     },
     {
         "index": 36,
         "path": "/src/data/occurrences/SelectionDifficulties(II).json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Twins.PNG",
         "name": "选择困难（其二）"
     },
     {
         "index": 37,
         "path": "/src/data/occurrences/CollabProduct.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Alarm.PNG",
         "name": "联名产品"
     },
     {
         "index": 38,
         "path": "/src/data/occurrences/FleaMarket.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/FleaMarket.PNG",
         "name": "跳蚤市场"
     },
     {
         "index": 39,
         "path": "/src/data/occurrences/BlueOcranStrategy.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Red.PNG",
         "name": "销售蓝海"
     },
     {
         "index": 40,
         "path": "/src/data/occurrences/MajorityReport.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Twins.PNG",
         "name": "多数派报告"
     },
     {
         "index": 41,
         "path": "/src/data/occurrences/InspirationStrikes.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/ShoppingStreet.PNG",
         "name": "妙笔生花"
     },
     {
         "index": 42,
         "path": "/src/data/occurrences/TempleOfReticence.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/ReticenceTemple.PNG",
         "name": "缄默之殿"
     },
     {
         "index": 43,
         "path": "/src/data/occurrences/HackersAndSailors.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Hacker.PNG",
         "name": "骇客与水手"
     },
     {
         "index": 44,
         "path": "/src/data/occurrences/FirstBattleOfTheShoppingStreet.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/ShoppingStreet.PNG",
         "name": "商店街一番战"
     },
     {
         "index": 45,
         "path": "/src/data/occurrences/LifeIsLikeAVegetable(I).json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Vegetable.PNG",
         "name": "人生如菜（其一）"
     },
     {
         "index": 46,
         "path": "/src/data/occurrences/LifeIsLikeAVegetable(II).json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Vegetable.PNG",
         "name": "人生如菜（其二）"
     },
     {
         "index": 47,
         "path": "/src/data/occurrences/Fast&Engines.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/FastEngines.PNG",
         "name": "速度与引擎"
     },
     {
         "index": 48,
         "path": "/src/data/occurrences/Incubator.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Incubator.PNG",
         "name": "培养皿"
     },
     {
         "index": 49,
         "path": "/src/data/occurrences/ShipOfFools.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/FoolishBoat.PNG",
         "name": "愚人船"
     },
     {
         "index": 50,
         "path": "/src/data/occurrences/Mutterer.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Mirror.PNG",
         "name": "沉吟者"
     },
     {
         "index": 51,
         "path": "/src/data/occurrences/Faux-Kin.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Biology.PNG",
         "name": "冒牌眷属"
     },
     {
         "index": 52,
         "path": "/src/data/occurrences/StargazingApparatus.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Star.PNG",
         "name": "观星机器"
     },
     {
         "index": 53,
         "path": "/src/data/occurrences/DolosDice.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Biology.PNG",
         "name": "多洛斯骰子"
     },
     {
         "index": 54,
         "path": "/src/data/occurrences/MirrorEscaper.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Mirror.PNG",
         "name": "镜里逃生"
     },
     {
         "index": 55,
         "path": "/src/data/occurrences/IdealSuccessRatio.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Chess.PNG",
         "name": "成功的标准比"
     },
     {
         "index": 56,
         "path": "/src/data/occurrences/CorruptDeal.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/StyxBoat.PNG",
         "name": "腐败交易"
     },
     {
         "index": 57,
         "path": "/src/data/occurrences/VoiceOfTheSea.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/StyxBoat.PNG",
         "name": "海之声"
     },
     {
         "index": 58,
         "path": "/src/data/occurrences/Prayer-LineOccupied.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Star.PNG",
         "name": "祈祷正匆忙"
     },
     {
         "index": 59,
         "path": "/src/data/occurrences/LifeDivergence(I).json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Biology.PNG",
         "name": "生命分岔（其一）"
     },
     {
         "index": 60,
         "path": "/src/data/occurrences/LifeDivergence(II).json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Biology.PNG",
         "name": "生命分岔（其二）"
     },
     {
         "index": 61,
         "path": "/src/data/occurrences/BoardtopTheater.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Star.PNG",
         "name": "棋中戏"
     },
     {
         "index": 62,
         "path": "/src/data/occurrences/MomentOfOpporunity.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Biology.PNG",
         "name": "出手时机"
     },
     {
         "index": 63,
         "path": "/src/data/occurrences/TheLion'sArena.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Lion.PNG",
         "name": "巨狮竞技"
     },
     {
         "index": 64,
         "path": "/src/data/occurrences/XenomorphicContainment.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Chess.PNG",
         "name": "异种收容"
     },
     {
         "index": 65,
         "path": "/src/data/occurrences/TheMarshmallow.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Marshmallow.PNG",
         "name": "棉花糖号"
     },
     {
         "index": 66,
         "path": "/src/data/occurrences/EscortMisson.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Biology.PNG",
         "name": "运输任务"
     },
     {
         "index": 67,
         "path": "/src/data/occurrences/TwinGatesOfTheMaze.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Maze.PNG",
         "name": "迷宫双门"
     },
     {
         "index": 68,
         "path": "/src/data/occurrences/ChimeraOnWork.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Chimera.PNG",
         "name": "奇美拉辩工作"
     },
     {
         "index": 69,
         "path": "/src/data/occurrences/SailingInTheNetherRealm.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/StyxBoat.PNG",
         "name": "冥界航行"
     },
     {
         "index": 70,
         "path": "/src/data/occurrences/Aechnemesis(I).json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Legacy.PNG",
         "name": "宿敌（其一）"
     },
     {
         "index": 71,
         "path": "/src/data/occurrences/Aechnemesis(II).json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Legacy.PNG",
         "name": "宿敌（其二）"
     },
     {
         "index": 72,
         "path": "/src/data/occurrences/TavernDrinks.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Drinks.PNG",
         "name": "酒馆饮品"
     },
     {
         "index": 73,
         "path": "/src/data/occurrences/VacationMerchant.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Maintenance.PNG",
         "name": "假期商人"
     },
     {
         "index": 74,
         "path": "/src/data/occurrences/MysticalLink.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Network.PNG",
         "name": "神秘链接"
     },
     {
         "index": 75,
         "path": "/src/data/occurrences/BeneathThePhantasmoon(ScorchedEarth).json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Phantasmoon.PNG",
         "name": "幻月之下（烬土）"
     },
     {
         "index": 76,
         "path": "/src/data/occurrences/FreshlyMadeHumor.json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/BeautyBugs.PNG",
         "name": "幽默，崭新出厂"
     },
     {
         "index": 77,
         "path": "/src/data/occurrences/UrbanMaintenance(Domain).json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Maintenance.PNG",
         "name": "维护市容（区域）"
     },
     {
         "index": 78,
         "path": "/src/data/occurrences/UrbanMaintenance(TawotCards).json",
-        "image": "/public/picture/.PNG",
+        "image": "/public/picture/Maintenance.PNG",
         "name": "维护市容（塔奥牌）"
     }
 ]
