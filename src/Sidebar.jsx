@@ -1,11 +1,12 @@
 import "./Sidebar.css";
 
 function Sidebar({ title, items, activeItemId, onItemSelect }) {
+  void title;
+
   return (
     <aside className="sidebar">
       <div className="sidebar-header">
-        <span className="sidebar-kicker">{title}</span>
-        <strong>{items.length} 个事件</strong>
+        <strong>{`事件[${items.length}/118]`}</strong>
       </div>
 
       <div className="sidebar-list" role="list">

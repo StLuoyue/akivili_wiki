@@ -1,17 +1,15 @@
 .app-shell {
   min-height: 100vh;
   color: #eef3fb;
-  background:
-    radial-gradient(circle at top left, rgba(69, 167, 255, 0.2), transparent 24%),
-    linear-gradient(180deg, #08111f 0%, #0d1728 48%, #111d31 100%);
+  background: #151515;
 }
 
 .app-content {
   display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
+  grid-template-columns: 320px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
-  padding: 24px 28px 28px;
+  padding: 24px 28px 28px 44px;
 }
 
 @media (max-width: 960px) {
