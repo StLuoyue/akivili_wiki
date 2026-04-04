@@ -1,6 +1,7 @@
 .sidebar {
   width: 100%;
-  min-height: calc(100vh - 116px);
+  height: calc(100vh - 116px);
+  max-height: calc(100vh - 116px);
   padding: 16px;
   border-radius: 24px;
   border: 1px solid rgba(168, 191, 255, 0.14);
@@ -9,6 +10,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+  overflow: hidden;
 }
 
 .sidebar-header {
@@ -27,6 +29,37 @@
 
 .sidebar-header strong {
   font-size: 1rem;
+}
+
+.sidebar-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(137, 194, 255, 0.48) rgba(255, 255, 255, 0.06);
+}
+
+.sidebar-list::-webkit-scrollbar {
+  width: 10px;
+}
+
+.sidebar-list::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+}
+
+.sidebar-list::-webkit-scrollbar-thumb {
+  background: rgba(137, 194, 255, 0.4);
+  border-radius: 999px;
+  border: 2px solid rgba(8, 16, 30, 0.74);
+}
+
+.sidebar-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(137, 194, 255, 0.58);
 }
 
 .sidebar-item {
@@ -62,6 +95,7 @@
 
 @media (max-width: 720px) {
   .sidebar {
-    min-height: auto;
+    height: auto;
+    max-height: none;
   }
 }

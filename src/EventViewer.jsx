@@ -71,6 +71,7 @@ function EventCard({
 
             <div className="event-detail-panel" ref={detailPanelRef}>
                 <OccurrenceFlowchart
+                    key={occurrence.id}
                     occurrence={occurrence}
                     shouldResetScroll={shouldResetScroll}
                     initialScrollState={

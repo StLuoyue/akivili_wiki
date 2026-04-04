@@ -208,6 +208,8 @@ function OccurrenceFlowchart({
       return undefined;
     }
 
+    setPaths([]);
+
     if (shouldResetScroll) {
       chartRef.current.scrollTop = 0;
       chartRef.current.scrollLeft = 0;
@@ -270,6 +272,7 @@ function OccurrenceFlowchart({
       setPaths(nextPaths);
     };
 
+    measurePaths();
     const frameId = window.requestAnimationFrame(measurePaths);
     const resizeObserver = new ResizeObserver(measurePaths);
 
