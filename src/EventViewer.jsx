@@ -69,6 +69,8 @@ function EventCard({
                 <img src={occurrence.image} alt={occurrence.name} />
             </figure>
 
+            <h2 className="event-title">{occurrence.name}</h2>
+
             <div className="event-detail-panel" ref={detailPanelRef}>
                 <OccurrenceFlowchart
                     key={occurrence.id}

@@ -87,8 +87,7 @@ function buildFlowchart(content) {
     edgeList.sort(sortByTarget);
   });
 
-  const roots =
-    nodes
+  const roots = nodes
     .filter((node) => (indegreeMap.get(node.id) ?? 0) === 0)
     .sort(sortByNodeId);
 
@@ -96,9 +95,7 @@ function buildFlowchart(content) {
     roots.length > 0 ? roots : nodes.slice().sort(sortByNodeId);
 
   const queue = traversalRoots.map((node) => ({ id: node.id, depth: 0 }));
-  const depthMap = new Map(
-    traversalRoots.map((entry) => [entry.id, 0]),
-  );
+  const depthMap = new Map(traversalRoots.map((entry) => [entry.id, 0]));
 
   while (queue.length > 0) {
     const current = queue.shift();
@@ -154,11 +151,6 @@ function buildFlowchart(content) {
 function FlowNode({ node, setNodeRef }) {
   return (
     <article className="flow-node" ref={setNodeRef(node.id)}>
-      <div className="flow-node-header">
-        <span className="flow-node-id">节点 {node.id}</span>
-        <span className="flow-node-count">{node.text?.length ?? 0} 段对话</span>
-      </div>
-
       <div className="flow-node-body">
         {(node.text ?? []).map((entry, index) => (
           <section className="flow-entry" key={`${node.id}-${index}`}>
@@ -316,11 +308,6 @@ function OccurrenceFlowchart({
 
   return (
     <section className="occurrence-flow">
-      <header className="occurrence-flow-header">
-        <h2>{occurrence.name}</h2>
-        <p>根据 `nodes` 与 `edges` 生成的纵向流程图，节点中展示对话角色与内容。</p>
-      </header>
-
       <div className="occurrence-flowchart" ref={chartRef}>
         <svg
           className="occurrence-flowchart-lines"

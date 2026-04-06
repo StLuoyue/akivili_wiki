@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="210mm"
+   height="297mm"
+   viewBox="0 0 210 297"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.3 (0d15f75, 2025-12-25)"
+   sodipodi:docname="Arrow.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:document-units="mm"
+     inkscape:zoom="5.6568542"
+     inkscape:cx="404.55347"
+     inkscape:cy="457.94003"
+     inkscape:window-width="2560"
+     inkscape:window-height="1521"
+     inkscape:window-x="2391"
+     inkscape:window-y="-9"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="图层 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <path
+       sodipodi:type="star"
+       style="opacity:1;fill:#000000;stroke:#ffffff;stroke-width:1.45521;stroke-linecap:square;stroke-miterlimit:5;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:markers stroke fill;stroke-linejoin:round"
+       id="path3"
+       inkscape:flatsided="true"
+       sodipodi:sides="3"
+       sodipodi:cx="86.762367"
+       sodipodi:cy="108.5582"
+       sodipodi:r1="11.676566"
+       sodipodi:r2="5.8382831"
+       sodipodi:arg1="2.0943951"
+       sodipodi:arg2="3.1415927"
+       inkscape:rounded="0"
+       inkscape:randomized="0"
+       d="m 80.924084,118.6704 0,-20.224406 17.514849,10.112206 z"
+       inkscape:transform-center-x="-2.6455941"
+       transform="matrix(0.90629171,0,0,0.87792792,32.617441,24.133711)"
+       inkscape:transform-center-y="1.0027831e-06" />
+    <rect
+       style="opacity:1;fill:#000000;stroke:#ffffff;stroke-width:1.39094;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:5;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;paint-order:markers stroke fill"
+       id="rect3"
+       width="9.9249077"
+       height="9.9249077"
+       x="189.81604"
+       y="72.252983"
+       transform="matrix(0.89849685,0.43897997,-0.89849685,0.43897997,0,0)" />
+  </g>
+</svg>

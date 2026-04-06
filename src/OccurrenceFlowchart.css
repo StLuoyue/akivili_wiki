@@ -3,29 +3,19 @@
   gap: 18px;
 }
 
-.occurrence-flow-header h2 {
-  margin: 0 0 10px;
-  font-size: 1.6rem;
-}
-
-.occurrence-flow-header p {
-  margin: 0;
-  color: rgba(224, 232, 248, 0.72);
-  line-height: 1.7;
+.occurrence-flow-header {
+  display: none;
 }
 
 .occurrence-flowchart {
   position: relative;
   overflow: auto;
-  border-radius: 24px;
-  border: 1px solid rgba(173, 193, 255, 0.12);
-  background: rgba(4, 10, 21, 0.46);
   padding: 24px;
 }
 
 .occurrence-flowchart-rows {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -51,66 +41,46 @@
 
 .occurrence-flowchart-lines path {
   fill: none;
-  stroke: rgba(124, 190, 255, 0.68);
+  stroke: #b59e7c;
   stroke-width: 3;
   stroke-linecap: round;
 }
 
 .occurrence-flowchart-lines path.is-cycle,
 .occurrence-flowchart-lines path.is-loop {
-  stroke: rgba(255, 196, 110, 0.82);
+  stroke: #b59e7c;
   stroke-dasharray: 10 8;
 }
 
 .flow-node {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   width: 320px;
-  border-radius: 22px;
-  border: 1px solid rgba(174, 196, 255, 0.16);
-  background: linear-gradient(180deg, rgba(22, 35, 57, 0.96), rgba(12, 22, 38, 0.96));
-  box-shadow: 0 14px 28px rgba(3, 7, 16, 0.26);
-  overflow: hidden;
-}
-
-.flow-node-header {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 16px;
-  border-bottom: 1px solid rgba(174, 196, 255, 0.12);
-  background: rgba(82, 132, 224, 0.12);
-}
-
-.flow-node-id,
-.flow-node-count {
-  font-size: 0.82rem;
-  color: rgba(208, 227, 255, 0.82);
+  padding: 16px 18px;
+  border: 2px solid #252527;
+  background: rgba(0, 0, 0, 0.48);
 }
 
 .flow-node-body {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 16px;
+  padding: 0;
 }
 
 .flow-entry {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 14px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.04);
+  padding: 14px 0;
 }
 
 .flow-entry-role {
   display: inline-flex;
   align-self: flex-start;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(123, 199, 255, 0.16);
-  color: #bfe3ff;
+  padding: 2px 8px;
+  background: #b59e7c;
+  color: #111111;
   font-size: 0.8rem;
   font-weight: 600;
 }
