@@ -69,7 +69,15 @@ function EventCard({
                 <img src={occurrence.image} alt={occurrence.name} />
             </figure>
 
-            <h2 className="event-title">{occurrence.name}</h2>
+            <div className="event-title" aria-label={occurrence.name}>
+                <img
+                    className="event-title-icon"
+                    src="/TitlePic.png"
+                    alt=""
+                    aria-hidden="true"
+                />
+                <h2 className="event-title-text">{occurrence.name}</h2>
+            </div>
 
             <div className="event-detail-panel" ref={detailPanelRef}>
                 <OccurrenceFlowchart

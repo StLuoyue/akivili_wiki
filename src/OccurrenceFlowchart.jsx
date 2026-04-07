@@ -9,6 +9,10 @@ function sortByTarget(left, right) {
   return left.to - right.to;
 }
 
+function clamp(value, min, max) {
+  return Math.min(Math.max(value, min), max);
+}
+
 function detectCycleEdgeIds(nodes, edges) {
   const adjacencyMap = new Map(nodes.map((node) => [node.id, []]));
   const visitState = new Map();
@@ -30,7 +34,7 @@ function detectCycleEdgeIds(nodes, edges) {
     visitState.set(nodeId, "visiting");
 
     (adjacencyMap.get(nodeId) ?? []).forEach((edge) => {
-      if (edge.type === "loop" || edge.from === edge.to) {
+      if (edge.type === "loop") {
         cycleEdgeIds.add(edge.id);
         return;
       }
@@ -142,8 +146,11 @@ function buildFlowchart(content) {
     rows,
     edges: edges.map((edge) => ({
       ...edge,
-      isCycle: cycleEdgeIds.has(edge.id),
-      isLoop: edge.type === "loop" || edge.from === edge.to,
+      isCycle:
+        cycleEdgeIds.has(edge.id) ||
+        (depthMap.get(edge.from) ?? 0) >= (depthMap.get(edge.to) ?? 0),
+      isLoopType: edge.type === "loop",
+      isSelfLoop: edge.from === edge.to,
     })),
   };
 }
@@ -172,7 +179,16 @@ function OccurrenceFlowchart({
   const chartRef = useRef(null);
   const nodeRefs = useRef(new Map());
   const initialScrollStateRef = useRef(initialScrollState);
+  const dragStateRef = useRef({
+    active: false,
+    pointerId: null,
+    startX: 0,
+    startY: 0,
+    startScrollLeft: 0,
+    startScrollTop: 0,
+  });
   const [paths, setPaths] = useState([]);
+  const [canvasSize, setCanvasSize] = useState({ width: 0, height: 0 });
 
   const flowchart = useMemo(
     () => buildFlowchart(occurrence?.content),
@@ -197,10 +213,13 @@ function OccurrenceFlowchart({
   useLayoutEffect(() => {
     if (!chartRef.current || flowchart.rows.length === 0) {
       setPaths([]);
+      setCanvasSize({ width: 0, height: 0 });
       return undefined;
     }
 
     setPaths([]);
+    const firstNodeId = flowchart.rows[0]?.nodes[0]?.id;
+    let hasAppliedInitialPosition = false;
 
     if (shouldResetScroll) {
       chartRef.current.scrollTop = 0;
@@ -211,11 +230,17 @@ function OccurrenceFlowchart({
     }
 
     const measurePaths = () => {
-      const containerRect = chartRef.current?.getBoundingClientRect();
+      const chartElement = chartRef.current;
+      const containerRect = chartElement?.getBoundingClientRect();
 
-      if (!containerRect) {
+      if (!chartElement || !containerRect) {
         return;
       }
+
+      setCanvasSize({
+        width: chartElement.scrollWidth,
+        height: chartElement.scrollHeight,
+      });
 
       const nextPaths = flowchart.edges
         .map((edge) => {
@@ -228,29 +253,55 @@ function OccurrenceFlowchart({
 
           const fromRect = fromElement.getBoundingClientRect();
           const toRect = toElement.getBoundingClientRect();
+          const scrollLeft = chartElement.scrollLeft;
+          const scrollTop = chartElement.scrollTop;
 
-          if (edge.isLoop) {
-            const loopStartX = fromRect.right - containerRect.left - 28;
-            const loopStartY = fromRect.top - containerRect.top + 30;
-            const loopTopY = loopStartY - 44;
-            const loopOuterX = fromRect.right - containerRect.left + 40;
-            const loopEndY = loopStartY + 76;
+          if (edge.isSelfLoop) {
+            const startX =
+              fromRect.left - containerRect.left + scrollLeft + fromRect.width / 2;
+            const startY = fromRect.bottom - containerRect.top + scrollTop;
+            const endX = startX;
+            const endY = fromRect.top - containerRect.top + scrollTop;
+            const loopWidth = Math.max(fromRect.width * 0.38, 64);
+            const lowerY = startY + 56;
+            const upperY = endY - 28;
+            const outerX = startX + loopWidth;
 
             return {
               id: edge.id,
               className: "is-loop",
               d: [
-                `M ${loopStartX} ${loopStartY}`,
-                `C ${loopOuterX} ${loopTopY}, ${loopOuterX} ${loopEndY}, ${loopStartX} ${loopEndY}`,
-                `C ${loopStartX - 22} ${loopEndY - 8}, ${loopStartX - 18} ${loopStartY + 10}, ${loopStartX} ${loopStartY}`,
+                `M ${startX} ${startY}`,
+                `C ${startX} ${lowerY}, ${outerX} ${lowerY}, ${outerX} ${(startY + endY) / 2}`,
+                `C ${outerX} ${upperY}, ${endX} ${upperY}, ${endX} ${endY}`,
               ].join(" "),
             };
           }
 
-          const startX = fromRect.left + fromRect.width / 2 - containerRect.left;
-          const startY = fromRect.bottom - containerRect.top;
-          const endX = toRect.left + toRect.width / 2 - containerRect.left;
-          const endY = toRect.top - containerRect.top;
+          if (edge.isCycle) {
+            const startX =
+              fromRect.left - containerRect.left + scrollLeft + fromRect.width / 2;
+            const startY = fromRect.bottom - containerRect.top + scrollTop;
+            const endX =
+              toRect.left - containerRect.left + scrollLeft + toRect.width / 2;
+            const endY = toRect.top - containerRect.top + scrollTop;
+            const curveDepth = Math.max(32, Math.abs(endY - startY) * 0.35);
+            const startControlY = startY + curveDepth;
+            const endControlY = endY - curveDepth;
+
+            return {
+              id: edge.id,
+              className: edge.isLoopType ? "is-loop" : "is-cycle",
+              d: `M ${startX} ${startY} C ${startX} ${startControlY}, ${endX} ${endControlY}, ${endX} ${endY}`,
+            };
+          }
+
+          const startX =
+            fromRect.left - containerRect.left + scrollLeft + fromRect.width / 2;
+          const startY = fromRect.bottom - containerRect.top + scrollTop;
+          const endX =
+            toRect.left - containerRect.left + scrollLeft + toRect.width / 2;
+          const endY = toRect.top - containerRect.top + scrollTop;
           const midY = startY + (endY - startY) / 2;
 
           return {
@@ -262,6 +313,28 @@ function OccurrenceFlowchart({
         .filter(Boolean);
 
       setPaths(nextPaths);
+
+      if (!hasAppliedInitialPosition && shouldResetScroll) {
+        const chartElement = chartRef.current;
+        const firstNodeElement =
+          firstNodeId !== undefined ? nodeRefs.current.get(firstNodeId) : null;
+
+        if (chartElement && firstNodeElement) {
+          const chartRect = chartElement.getBoundingClientRect();
+          const firstNodeRect = firstNodeElement.getBoundingClientRect();
+          const nodeCenterOffset =
+            firstNodeRect.left - chartRect.left + firstNodeRect.width / 2;
+          const targetScrollLeft = clamp(
+            nodeCenterOffset - chartElement.clientWidth / 2,
+            0,
+            Math.max(0, chartElement.scrollWidth - chartElement.clientWidth),
+          );
+
+          chartElement.scrollLeft = targetScrollLeft;
+        }
+
+        hasAppliedInitialPosition = true;
+      }
     };
 
     measurePaths();
@@ -302,6 +375,89 @@ function OccurrenceFlowchart({
     };
   }, [onScrollStateChange]);
 
+  useEffect(() => {
+    const chartElement = chartRef.current;
+
+    if (!chartElement) {
+      return undefined;
+    }
+
+    const handlePointerDown = (event) => {
+      if (event.pointerType === "mouse" && event.button !== 0) {
+        return;
+      }
+
+      dragStateRef.current = {
+        active: true,
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        startScrollLeft: chartElement.scrollLeft,
+        startScrollTop: chartElement.scrollTop,
+      };
+
+      chartElement.classList.add("is-dragging");
+      document.body.classList.add("is-flowchart-dragging");
+      chartElement.setPointerCapture(event.pointerId);
+      event.preventDefault();
+    };
+
+    const handlePointerMove = (event) => {
+      if (
+        !dragStateRef.current.active ||
+        dragStateRef.current.pointerId !== event.pointerId
+      ) {
+        return;
+      }
+
+      const deltaX = event.clientX - dragStateRef.current.startX;
+      const deltaY = event.clientY - dragStateRef.current.startY;
+
+      chartElement.scrollLeft = dragStateRef.current.startScrollLeft - deltaX;
+      chartElement.scrollTop = dragStateRef.current.startScrollTop - deltaY;
+      event.preventDefault();
+    };
+
+    const endDragging = (event) => {
+      if (
+        !dragStateRef.current.active ||
+        dragStateRef.current.pointerId !== event.pointerId
+      ) {
+        return;
+      }
+
+      dragStateRef.current = {
+        active: false,
+        pointerId: null,
+        startX: 0,
+        startY: 0,
+        startScrollLeft: 0,
+        startScrollTop: 0,
+      };
+
+      chartElement.classList.remove("is-dragging");
+      document.body.classList.remove("is-flowchart-dragging");
+
+      if (chartElement.hasPointerCapture(event.pointerId)) {
+        chartElement.releasePointerCapture(event.pointerId);
+      }
+    };
+
+    chartElement.addEventListener("pointerdown", handlePointerDown);
+    chartElement.addEventListener("pointermove", handlePointerMove);
+    chartElement.addEventListener("pointerup", endDragging);
+    chartElement.addEventListener("pointercancel", endDragging);
+
+    return () => {
+      chartElement.removeEventListener("pointerdown", handlePointerDown);
+      chartElement.removeEventListener("pointermove", handlePointerMove);
+      chartElement.removeEventListener("pointerup", endDragging);
+      chartElement.removeEventListener("pointercancel", endDragging);
+      chartElement.classList.remove("is-dragging");
+      document.body.classList.remove("is-flowchart-dragging");
+    };
+  }, []);
+
   if (!occurrence) {
     return null;
   }
@@ -312,8 +468,8 @@ function OccurrenceFlowchart({
         <svg
           className="occurrence-flowchart-lines"
           aria-hidden="true"
-          width="100%"
-          height="100%"
+          width={canvasSize.width}
+          height={canvasSize.height}
         >
           {paths.map((path) => (
             <path key={path.id} d={path.d} className={path.className} />

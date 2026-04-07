@@ -8,6 +8,10 @@
   --focus-media-height: min(68vh, 666px);
   --detail-media-width: 243px;
   --detail-media-height: 320px;
+  --detail-media-active-height: min(
+    var(--detail-media-height),
+    calc(100% - (var(--stage-padding) * 2))
+  );
   --detail-gap: 28px;
   --image-ratio: 506 / 666;
   position: relative;
@@ -74,27 +78,47 @@
   top: 0;
   left: 0;
   width: var(--detail-media-width);
-  height: min(var(--detail-media-height), calc(100% - (var(--stage-padding) * 2)));
+  height: var(--detail-media-active-height);
   aspect-ratio: var(--image-ratio);
   transform: translate(0, 0);
 }
 
 .event-title {
   position: absolute;
-  top: calc(var(--detail-media-height) + 14px);
+  /* top: calc(var(--detail-media-active-height) - 6px); */
+  bottom: 12%;
   left: 0;
   width: var(--detail-media-width);
+  min-height: 42px;
   margin: 0;
-  font-size: 1.5rem;
-  font-weight: 600;
-  line-height: 1.2;
-  color: rgba(245, 245, 245, 0.92);
   opacity: 0;
   transform: translateY(10px);
   pointer-events: none;
   transition:
     opacity 260ms ease,
     transform 320ms ease;
+}
+
+.event-title-icon {
+  position: absolute;
+  left: -462px;
+  bottom: 0;
+  width: 400%;
+  height: 400%;
+  object-fit: contain;
+  z-index: 1;
+}
+
+.event-title-text {
+  position: absolute;
+  left: 74px;
+  bottom: 80%;
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #9b7e4e;
+  z-index: 2;
 }
 
 .event-card.mode-detail .event-title {
@@ -110,7 +134,7 @@
   bottom: 0;
   padding-left: var(--detail-gap);
   border-left: 1px solid rgba(255, 255, 255, 0.16);
-  overflow: auto;
+  overflow: hidden;
   opacity: 0;
   transform: translateY(18px);
   pointer-events: none;
@@ -189,16 +213,19 @@
 
   .event-card.mode-detail .event-figure {
     width: 213px;
-    height: min(280px, 42vh);
+    height: var(--detail-media-active-height);
+  }
+
+  .event-stage {
+    --detail-media-active-height: min(var(--detail-media-height), 42vh);
   }
 
   .event-title {
-    top: calc(min(var(--detail-media-height), 42vh) + 12px);
-    left: 0;
+    top: calc(var(--detail-media-active-height) - 4px);
   }
 
   .event-detail-panel {
-    top: calc(min(var(--detail-media-height), 42vh) + 56px + var(--detail-gap));
+    top: calc(var(--detail-media-active-height) + 56px + var(--detail-gap));
     left: 0;
     right: 0;
     padding-left: 0;
