@@ -1,4 +1,5 @@
 import "./Sidebar.css";
+import { resolveAssetUrl } from "./utils/runtimePaths";
 
 function Sidebar({ title, items, activeItemId, onItemSelect }) {
     void title;
@@ -20,7 +21,7 @@ function Sidebar({ title, items, activeItemId, onItemSelect }) {
                         <span className="sidebar-item-fill" aria-hidden="true" />
                         <img
                             className="sidebar-item-arrow"
-                            src="/arrow.svg"
+                            src={resolveAssetUrl("/arrow.svg")}
                             alt=""
                             aria-hidden="true"
                         />

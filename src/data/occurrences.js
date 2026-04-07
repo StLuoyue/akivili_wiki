@@ -1,16 +1,28 @@
-import occurrenceList from "./occurrenceList.json";
+import {
+  resolveAssetUrl,
+  resolveOccurrenceDetailUrl,
+  resolveOccurrenceListUrl,
+} from "../utils/runtimePaths";
 
-const occurrenceModules = import.meta.glob("./occurrences/*.json", {
-  eager: true,
-  import: "default",
-});
+function toOccurrenceId(item) {
+  const fileName =
+    item.path.split("/").pop()?.replace(/\.json$/i, "") ?? `occurrence-${item.index}`;
 
-function normalizeImagePath(imagePath) {
-  return imagePath.replace(/^\/public/, "");
+  return `${item.index}-${fileName}`;
 }
 
-function toOccurrenceModulePath(path) {
-  return `.${path.replace("/src/data", "")}`;
+function toOccurrenceSummary(item) {
+  return {
+    id: toOccurrenceId(item),
+    index: item.index,
+    name: item.name,
+    image: resolveAssetUrl(item.image),
+    path: item.path,
+    detailUrl: resolveOccurrenceDetailUrl(item.path),
+    detail: null,
+    previewText: "",
+    content: null,
+  };
 }
 
 function toDetailRecord(rawDetail) {
@@ -31,29 +43,36 @@ function extractPreviewText(detail) {
   return messages[0] ?? "";
 }
 
-function toOccurrenceId(item, detail) {
-  const normalizedPath = item.path
-    .split("/")
-    .pop()
-    ?.replace(/\.json$/i, "") ?? `occurrence-${item.index}`;
+async function fetchJson(url) {
+  const response = await fetch(url, {
+    headers: {
+      Accept: "application/json",
+    },
+  });
 
-  return `${item.index}-${detail?.key ?? normalizedPath}`;
+  if (!response.ok) {
+    throw new Error(`Failed to fetch ${url}: ${response.status}`);
+  }
+
+  return response.json();
 }
 
-export const occurrences = occurrenceList
-  .map((item) => {
-    const modulePath = toOccurrenceModulePath(item.path);
-    const detail = toDetailRecord(occurrenceModules[modulePath]);
+export async function fetchOccurrenceList() {
+  const rawList = await fetchJson(resolveOccurrenceListUrl());
 
-    return {
-      id: toOccurrenceId(item, detail),
-      index: item.index,
-      name: item.name,
-      image: normalizeImagePath(item.image),
-      path: item.path,
-      detail,
-      previewText: extractPreviewText(detail),
-      content: detail?.content ?? null,
-    };
-  })
-  .sort((left, right) => left.index - right.index);
+  return rawList
+    .map(toOccurrenceSummary)
+    .sort((left, right) => left.index - right.index);
+}
+
+export async function fetchOccurrenceDetail(occurrence) {
+  const rawDetail = await fetchJson(occurrence.detailUrl);
+  const detail = toDetailRecord(rawDetail);
+
+  return {
+    ...occurrence,
+    detail,
+    previewText: extractPreviewText(detail),
+    content: detail?.content ?? null,
+  };
+}

@@ -1,4 +1,5 @@
 import "./Topbar.css";
+import { resolveAssetUrl } from "./utils/runtimePaths";
 
 function Topbar({ modules, activeModuleId, onModuleChange }) {
   const activeModule =
@@ -22,7 +23,7 @@ function Topbar({ modules, activeModuleId, onModuleChange }) {
               <span className="topbar-nav-orbit" aria-hidden="true" />
               <img
                 className="topbar-nav-icon"
-                src="/occ_moduls.svg"
+                src={resolveAssetUrl("/occ_moduls.svg")}
                 alt=""
                 aria-hidden="true"
               />

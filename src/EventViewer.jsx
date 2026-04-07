@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import OccurrenceFlowchart from "./OccurrenceFlowchart";
+import { resolveAssetUrl } from "./utils/runtimePaths";
 import "./EventViewer.css";
 
 const IMAGE_SWITCH_DURATION = 520;
@@ -102,12 +103,12 @@ function EventCard({
             </figure>
 
             <div className="event-title" aria-label={occurrence.name}>
-                <img
-                    className="event-title-icon"
-                    src="/TitlePic.png"
-                    alt=""
-                    aria-hidden="true"
-                />
+        <img
+          className="event-title-icon"
+          src={resolveAssetUrl("/TitlePic.png")}
+          alt=""
+          aria-hidden="true"
+        />
                 <h2 className="event-title-text">{occurrence.name}</h2>
             </div>
 
