@@ -20,6 +20,53 @@
   overflow: hidden;
 }
 
+.event-stage-welcome {
+  display: grid;
+  place-items: center;
+}
+
+.event-welcome {
+  max-width: 780px;
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.event-welcome-kicker {
+  margin: 0;
+  color: rgba(155, 126, 78, 0.78);
+  font-size: 0.88rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.event-welcome-title {
+  margin: 0;
+  color: rgba(245, 245, 245, 0.94);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.08;
+}
+
+.event-welcome-copy {
+  margin: 0;
+  max-width: 82ch;
+  color: rgba(245, 245, 245, 0.58);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.event-welcome-link{
+    margin: 0;
+    color: rgba(58, 62, 179, 0.879);
+    
+}
+
+.event-welcome-copyright{
+    justify-items: start;
+    color: rgba(245, 245, 245, 0.78);
+}
+
 .event-layer {
   position: absolute;
   inset: 0;
@@ -35,6 +82,37 @@
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+}
+
+.event-layer-welcome {
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  opacity: 1;
+  transition:
+    opacity 220ms ease-out,
+    filter 220ms ease-out;
+}
+
+.event-layer-welcome .event-welcome {
+  transition:
+    opacity 240ms ease-out,
+    transform 260ms ease-out;
+}
+
+.event-layer-welcome.phase-animate,
+.event-layer-welcome.phase-hold,
+.event-layer-welcome.phase-detail {
+  opacity: 0;
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+.event-layer-welcome.phase-animate .event-welcome,
+.event-layer-welcome.phase-hold .event-welcome,
+.event-layer-welcome.phase-detail .event-welcome {
+  opacity: 0;
+  transform: translateY(-12px);
 }
 
 .event-card {

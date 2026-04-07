@@ -8,19 +8,16 @@ import "./App.css";
 
 function App() {
   const [activeModuleId, setActiveModuleId] = useState(modules[0].id);
-  const [selectedOccurrenceId, setSelectedOccurrenceId] = useState(
-    occurrences[0]?.id ?? "",
-  );
+  const [selectedOccurrenceId, setSelectedOccurrenceId] = useState("");
   const [previousOccurrenceIndex, setPreviousOccurrenceIndex] = useState(0);
   const activeModule =
     modules.find((module) => module.id === activeModuleId) ?? modules[0];
   const matchedOccurrenceIndex = occurrences.findIndex(
     (occurrence) => occurrence.id === selectedOccurrenceId,
   );
-  const selectedOccurrenceIndex =
-    matchedOccurrenceIndex >= 0 ? matchedOccurrenceIndex : 0;
+  const selectedOccurrenceIndex = matchedOccurrenceIndex;
   const selectedOccurrence =
-    occurrences[selectedOccurrenceIndex] ?? occurrences[0] ?? null;
+    matchedOccurrenceIndex >= 0 ? occurrences[matchedOccurrenceIndex] : null;
 
   const handleOccurrenceSelect = (occurrenceId) => {
     const nextIndex = occurrences.findIndex(
@@ -31,7 +28,7 @@ function App() {
       return;
     }
 
-    setPreviousOccurrenceIndex(selectedOccurrenceIndex);
+    setPreviousOccurrenceIndex(selectedOccurrenceIndex >= 0 ? selectedOccurrenceIndex : 0);
     setSelectedOccurrenceId(occurrenceId);
   };
 
