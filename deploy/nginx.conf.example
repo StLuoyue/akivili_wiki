@@ -1,0 +1,47 @@
+server {
+    listen 80;
+    server_name example.com;
+
+    root /var/www/event-viewer;
+    index index.html;
+
+    # SPA fallback
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Static assets
+    location /assets/ {
+        try_files $uri =404;
+        expires 30d;
+        add_header Cache-Control "public, max-age=2592000, immutable";
+    }
+
+    location /picture/ {
+        try_files $uri =404;
+        expires 30d;
+        add_header Cache-Control "public, max-age=2592000";
+    }
+
+    location /data/ {
+        try_files $uri =404;
+        expires 5m;
+        add_header Cache-Control "public, max-age=300";
+        add_header Access-Control-Allow-Origin "*";
+    }
+}
+
+# Example for subpath deployment:
+#
+# server {
+#     listen 80;
+#     server_name example.com;
+#
+#     root /var/www;
+#
+#     location /event-viewer/ {
+#         alias /var/www/event-viewer/;
+#         index index.html;
+#         try_files $uri $uri/ /event-viewer/index.html;
+#     }
+# }

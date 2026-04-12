@@ -121,7 +121,7 @@
                     "text": [
                         {
                             "role": "你",
-                            "message": ""
+                            "message": "昨晚的梦。"
                         }
                     ]
                 },
@@ -130,7 +130,7 @@
                     "text": [
                         {
                             "role": "你",
-                            "message": ""
+                            "message": "帕姆的尾巴。"
                         }
                     ]
                 },
@@ -139,7 +139,7 @@
                     "text": [
                         {
                             "role": "你",
-                            "message": ""
+                            "message": "姬子的咖啡。"
                         }
                     ]
                 },
