@@ -1,26 +1,69 @@
 .app-shell {
-  min-height: 100vh;
-  color: #eef3fb;
-  background: #151515;
+    min-height: 100vh;
+    color: #eef3fb;
+    background: #151515;
 }
 
 .app-content {
-  display: grid;
-  grid-template-columns: 320px minmax(0, 1fr);
-  gap: 24px;
-  align-items: start;
-  padding: 24px 28px 28px 44px;
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+    padding: 24px 28px 28px 44px;
 }
 
 @media (max-width: 960px) {
-  .app-content {
-    grid-template-columns: 1fr;
-  }
+    .app-content {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 720px) {
-  .app-content {
-    padding-left: 18px;
-    padding-right: 18px;
-  }
+    .app-content {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+}
+
+.app-bottom {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 0;
+    background: #151515;
+    border-top: 1px solid #2c2c2c;
+}
+
+.app-bottom-left {
+    margin-left: 24px;
+    margin-right: auto;
+    font-size: 16px;
+    color: #999;
+}
+
+.app-bottom-center {
+    margin: 0 auto;
+    font-size: 16px;
+    color: #999;
+}
+
+.app-bottom-right {
+    margin-left: auto;
+    margin-right: 24px;
+    font-size: 16px;
+    color: #999;
+}
+
+.app-bottom-link {
+    color: #999;
+    text-decoration: none;
+    border-radius: 12px;
+    padding: 4px 12px;
+    transition: all 0.3s ease;
+
+
+}
+
+.app-bottom-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
 }

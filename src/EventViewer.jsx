@@ -9,29 +9,21 @@ const DETAIL_MOVE_DURATION = 460;
 
 function WelcomeScreen() {
     return (
-        <div>
-            <div className="event-welcome">
-                <p className="event-welcome-kicker">Hello Trailblazer</p>
-                <h1 className="event-welcome-title">欢迎访问akivili.wiki</h1>
-                <p className="event-welcome-copy">
-                    这是一个收录差分宇宙（或其他常驻玩法）中无法直接查看的文本的网站，目前拥有模块：
-                </p>
-                <p className="event-welcome-copy">
-                    差分宇宙：乐园漫记事件的对话文字
-                </p>
-                <p className="event-welcome-copy">
-                    若您能为网站提供所需资料或其他帮助，请从以下渠道联系我：
-                </p>
-                <a href="https://space.bilibili.com/131414085" target="_blank" className="event-welcome-link">bilibili（点击跳转）</a>
-                <a href="https://github.com/StLuoyue" target="_blank" className="event-welcome-link">Github（点击跳转）</a>
-            </div>
-            <div className="event-welcome-copyright">
-                <p>
-                    此网站文本版权归米哈游所有，内容仅供学习交流，如有侵权，请联系开发者。
-                </p>
+        <div className="event-welcome">
+            <p className="event-welcome-kicker">Hello Trailblazer</p>
+            <h1 className="event-welcome-title">欢迎访问akivili.wiki</h1>
+            <p className="event-welcome-copy">
+                这是一个收录崩坏：星穹铁道中已公开但无法直接查询的文字内容（即不在游戏内百科中，也少有wiki收录）的网站，目前已有模块：
+            </p>
+            <p className="event-welcome-copy">
+                差分宇宙：乐园漫记事件的对话文字（截至4.1版本，更新中）
+            </p>
+            <p className="event-welcome-copy">
+                目前的资料来源全靠个人手刷，因此需要各位开拓者的帮助，如果您在游戏中发现本网站没有收录的事件分支，请 <a className="event-welcome-link" href="https://space.bilibili.com/131414085" target="_blank" rel="noopener noreferrer">向我反馈</a>（截图或文字或特定格式的json文件，文字请注明选项分支）。本网站已在GitHub开源，所有已收录的文本也在其中：
+            </p>
+            <a className="event-welcome-link" href="https://github.com/akivili/akivili.wiki" target="_blank" rel="noopener noreferrer"></a>
 
-            </div>
-        </div >
+        </div>
     );
 }
 
@@ -103,12 +95,12 @@ function EventCard({
             </figure>
 
             <div className="event-title" aria-label={occurrence.name}>
-        <img
-          className="event-title-icon"
-          src={resolveAssetUrl("/TitlePic.png")}
-          alt=""
-          aria-hidden="true"
-        />
+                <img
+                    className="event-title-icon"
+                    src={resolveAssetUrl("/TitlePic.png")}
+                    alt=""
+                    aria-hidden="true"
+                />
                 <h2 className="event-title-text">{occurrence.name}</h2>
             </div>
 
