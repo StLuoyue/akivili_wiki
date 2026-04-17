@@ -1,12 +1,29 @@
-import {
-  resolveAssetUrl,
-  resolveOccurrenceDetailUrl,
-  resolveOccurrenceListUrl,
-} from "../utils/runtimePaths";
+import { resolveAssetUrl, resolveDataUrl } from "../utils/runtimePaths";
+
+const OCCURRENCE_LIST_URL = resolveDataUrl("occurrenceList.json");
+
+function normalizeImagePath(imagePath = "") {
+  return resolveAssetUrl(imagePath);
+}
+
+function normalizeDetailUrl(path = "") {
+  if (path.startsWith("/data/")) {
+    return resolveDataUrl(path.replace(/^\/data\//i, ""));
+  }
+
+  if (path.startsWith("/src/data/occurrences/")) {
+    const fileName = path.split("/").pop();
+    return fileName ? resolveDataUrl(`occurrences/${fileName}`) : "";
+  }
+
+  const fileName = path.split("/").pop();
+  return fileName ? resolveDataUrl(`occurrences/${fileName}`) : "";
+}
 
 function toOccurrenceId(item) {
   const fileName =
-    item.path.split("/").pop()?.replace(/\.json$/i, "") ?? `occurrence-${item.index}`;
+    item.path.split("/").pop()?.replace(/\.json$/i, "") ??
+    `occurrence-${item.index}`;
 
   return `${item.index}-${fileName}`;
 }
@@ -16,9 +33,9 @@ function toOccurrenceSummary(item) {
     id: toOccurrenceId(item),
     index: item.index,
     name: item.name,
-    image: resolveAssetUrl(item.image),
+    image: normalizeImagePath(item.image),
     path: item.path,
-    detailUrl: resolveOccurrenceDetailUrl(item.path),
+    detailUrl: normalizeDetailUrl(item.path),
     detail: null,
     previewText: "",
     content: null,
@@ -58,7 +75,7 @@ async function fetchJson(url) {
 }
 
 export async function fetchOccurrenceList() {
-  const rawList = await fetchJson(resolveOccurrenceListUrl());
+  const rawList = await fetchJson(OCCURRENCE_LIST_URL);
 
   return rawList
     .map(toOccurrenceSummary)

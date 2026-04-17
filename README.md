@@ -1,85 +1,81 @@
 # Event Viewer
 
-基于 React + Vite 的事件流程图浏览页面。
+一个基于 React + Vite 的事件流程图浏览页。
 
-## 开发
+## 项目结构
+
+- `src/`
+  - 页面与组件代码
+- `src/data/occurrences.js`
+  - 前端读取事件列表与详情的逻辑
+- `public/data/occurrenceList.json`
+  - 事件列表数据
+- `public/data/occurrences/*.json`
+  - 每个事件的流程图详情数据
+- `public/picture/*`
+  - 事件图片
+- `public/arrow.svg`
+  - 侧边栏选中箭头
+- `public/occ_moduls.svg`
+  - 顶栏模块图标
+- `public/TitlePic.png`
+  - 事件标题装饰图案
+
+## 开发与构建
 
 ```bash
 npm install
 npm run dev
 ```
 
-开发和构建前会自动执行一次数据同步脚本，把 `src/data` 下的 JSON 复制到 `public/data`，供前端运行时 `fetch`。
-
-## 数据结构
-
-- 事件列表源码：`src/data/occurrenceList.json`
-- 事件详情源码：`src/data/occurrences/*.json`
-- 构建时同步后的静态数据：`public/data/**`
-- 事件图片：`public/picture/**`
-
-前端运行时请求：
-
-- `GET {BASE_URL}/data/occurrenceList.json`
-- `GET {BASE_URL}/data/occurrences/*.json`
-
-如果设置了 `VITE_DATA_BASE_URL`，则会优先从该地址读取数据。
-
-## 环境变量
-
-复制 `.env.example` 为 `.env` 后可按需修改：
-
-- `VITE_APP_BASE`
-  - 控制前端部署子路径
-  - 例如部署到 `https://example.com/event-viewer/` 时可设为 `/event-viewer/`
-- `VITE_DATA_BASE_URL`
-  - 可选
-  - 留空时读取站点自身的静态 JSON
-  - 填写后可切换为独立数据服务或未来后端接口
-
-## 构建
-
 ```bash
 npm run build
 ```
 
-构建产物在 `dist/`。
+构建产物输出到 `dist/`。
 
-## 部署
+## 数据维护位置
 
-### 1. 静态部署
+如果需要新增或修改事件，请改以下位置：
 
-适合当前项目。
+1. 修改 `public/data/occurrenceList.json`
+   - 控制侧边栏列表顺序、名称、图片路径、详情文件路径
+2. 修改 `public/data/occurrences/*.json`
+   - 控制单个事件的节点、对话内容、连线关系
+3. 如需更换图片，修改 `public/picture/*`
+   - 并同步更新 `public/data/occurrenceList.json` 里的 `image`
 
-流程：
+## 当前数据加载方式
 
-1. 在本地或服务器运行 `npm install`
-2. 运行 `npm run build`
-3. 将 `dist/` 下所有文件上传到服务器站点目录
-4. 确保以下路径可直接访问：
-   - `/index.html`
-   - `/assets/*`
-   - `/data/occurrenceList.json`
-   - `/data/occurrences/*.json`
-   - `/picture/*.PNG`
+- 事件列表通过 `fetch` 读取 `public/data/occurrenceList.json`
+- 事件详情通过 `fetch` 读取 `public/data/occurrences/*.json`
+- 图片与其他静态资源直接来自 `public/`
 
-### 2. 子路径部署
+列表中的 `path` 会按文件名映射到 `public/data/occurrences/` 下对应的 JSON；
+`image` 会按 `public/` 静态资源路径解析。
 
-例如部署到 `https://example.com/event-viewer/`：
+这意味着：
+
+- 网页上线后，可以直接修改服务器上的 `data/*.json` 和 `picture/*`
+- 不需要重新构建前端，就能更新事件内容
+- `src` 目录里不再保留事件 JSON 源文件副本
+
+## 部署说明
+
+默认构建结果可直接作为静态站点部署。
+
+常见流程：
+
+1. 在本地或服务器执行 `npm install`
+2. 执行 `npm run build`
+3. 上传 `dist/` 目录到静态服务器
+
+如果部署在子路径下，可以在构建前设置：
 
 ```bash
-VITE_APP_BASE=/event-viewer/ npm run build
+VITE_APP_BASE=/your-sub-path/ npm run build
 ```
 
-然后将 `dist/` 部署到对应子目录。
+## 备注
 
-### 3. 切换到后端接口
-
-当后续需要在线更新、后台管理、数据库或权限控制时，可以保留当前前端结构，只调整数据地址。
-
-建议后端至少提供：
-
-- `GET /occurrenceList.json` 或 `GET /api/occurrences`
-- `GET /occurrences/:fileName.json` 或 `GET /api/occurrences/:id`
-
-前端只需修改 `.env` 中的 `VITE_DATA_BASE_URL`，或者进一步在 `src/data/occurrences.js` 中收口接口格式。
+- 项目中部分历史数据文件可能仍包含旧编码内容，如需统一展示效果，建议后续将 JSON 文本统一整理为 UTF-8。
