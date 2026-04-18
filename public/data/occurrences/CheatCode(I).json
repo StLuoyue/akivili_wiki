@@ -23,7 +23,7 @@
                     "text": [
                         {
                             "role": "你",
-                            "message": "拿钱。"
+                            "message": "拿块钱。"
                         }
                     ]
                 },
@@ -59,7 +59,7 @@
                     "text": [
                         {
                             "role": "模拟宇宙",
-                            "message": ""
+                            "message": "你浅尝辄止。"
                         }
                     ]
                 },
